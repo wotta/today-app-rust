@@ -71,10 +71,6 @@ export default function Edit({ tokens, mcpUrl }: Props) {
                                     />
                                 </label>
                                 {errors.email && <p className={ERROR}>{errors.email}</p>}
-                                <p className="mt-1 text-[12px] text-stone-500 dark:text-stone-400">
-                                    {user.verified ? 'Confirmed.' : 'Not confirmed yet.'} A new address needs confirming
-                                    again.
-                                </p>
                                 <button type="submit" disabled={processing} className={BUTTON + ' mt-4'}>
                                     Save profile
                                 </button>

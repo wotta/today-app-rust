@@ -33,7 +33,6 @@ export interface AuthUser {
     id: number;
     name: string;
     email: string;
-    verified: boolean;
 }
 
 /** Props every Inertia page receives from `HandleInertiaRequests::share`. */

@@ -1,4 +1,3 @@
-use laravel::auth::MustVerifyEmail;
 use laravel::inertia::{self, Props, props};
 use laravel::prelude::*;
 use serde_json::json;
@@ -18,7 +17,6 @@ impl inertia::Middleware for HandleInertiaRequests {
                     "id": user.id,
                     "name": user.name,
                     "email": user.email,
-                    "verified": user.has_verified_email(),
                 })),
             }),
         })

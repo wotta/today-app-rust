@@ -1,4 +1,4 @@
-use laravel::auth::{Auth, EmailVerification};
+use laravel::auth::Auth;
 use laravel::hash::Password;
 use laravel::inertia::{self, Page};
 use laravel::model::create;
@@ -25,11 +25,7 @@ pub async fn create() -> Page {
     inertia::render("Auth/Register", ())
 }
 
-pub async fn store(
-    auth: Auth<User>,
-    verification: EmailVerification<User>,
-    form: ValidRequest<Register>,
-) -> laravel::Result<Redirect> {
+pub async fn store(auth: Auth<User>, form: ValidRequest<Register>) -> laravel::Result<Redirect> {
     let limit = Limit::per_minute(5);
     let key = format!("register:{}", form.request().ip());
 
@@ -44,7 +40,6 @@ pub async fn store(
     .await?;
 
     auth.login(&user).await?;
-    verification.send_link(&user).await?;
 
     Ok(redirect!(today::show))
 }

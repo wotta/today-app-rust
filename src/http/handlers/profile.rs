@@ -1,4 +1,4 @@
-use laravel::auth::{Auth, EmailVerification};
+use laravel::auth::Auth;
 use laravel::hash::Password;
 use laravel::inertia::{self, Inertia, Page, props};
 use laravel::model::update;
@@ -33,23 +33,11 @@ pub async fn edit(Authenticated(user): Authenticated<User>) -> laravel::Result<P
     ))
 }
 
-/// Save name and email. A new email address has to be verified again.
 pub async fn update(
     Authenticated(mut user): Authenticated<User>,
-    verification: EmailVerification<User>,
     Valid(input): Valid<UpdateProfile>,
 ) -> laravel::Result<Redirect> {
-    let email_changed = input.email != user.email;
-
     update!(user { ..input }).await?;
-
-    if email_changed {
-        update!(user {
-            email_verified_at: None::<laravel::time::Timestamp>
-        })
-        .await?;
-        verification.send_link(&user).await?;
-    }
 
     Ok(Redirect::back().with("status", "Profile saved."))
 }

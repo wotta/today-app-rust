@@ -1,10 +1,9 @@
 use laravel::auth::{Authenticate, RedirectIfAuthenticated};
-use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
 use crate::http::handlers::{
-    api_tokens, days, email_verifications, other_sessions, password_resets, profile, profile_passwords, registrations,
-    sessions, today, uploads,
+    api_tokens, days, other_sessions, password_resets, profile, profile_passwords, registrations, sessions, today,
+    uploads,
 };
 
 pub fn routes(route: &mut Router) {
@@ -38,14 +37,6 @@ pub fn routes(route: &mut Router) {
         route.delete("/profile/sessions", other_sessions::destroy);
         route.post("/api-tokens", api_tokens::store);
         route.delete("/api-tokens/{api_token}", api_tokens::destroy);
-
-        route.get("/verify-email", email_verifications::create);
-        route
-            .post("/verify-email", email_verifications::store)
-            .middleware(Throttle::per_minute(6).bucket("verification-resend"));
-        route
-            .get("/verify-email/{id}/{hash}", email_verifications::show)
-            .middleware(Throttle::per_minute(6).bucket("verification-verify"));
     });
 
     route.fallback(async || laravel::abort(404));

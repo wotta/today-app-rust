@@ -1,4 +1,4 @@
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 
 import { AccountMenu } from '@/components/today/AccountMenu';
@@ -92,15 +92,6 @@ export default function Today() {
 
     return (
         <div key="planner" className="page-turn flex min-h-full flex-col items-center px-3 pt-6 pb-24 sm:px-4 sm:pt-10">
-            {user && !user.verified && (
-                <p className="mb-3 w-full max-w-xl rounded-lg bg-sky px-3 py-2 text-[13px] text-ink">
-                    Confirm <span className="font-semibold">{user.email}</span> so you can reset your password if you
-                    forget it.{' '}
-                    <Link href="/verify-email" className="font-semibold text-brand hover:underline">
-                        Resend the link
-                    </Link>
-                </p>
-            )}
             <main className="relative w-full max-w-xl rounded-sm border border-stone-200 bg-paper px-4 pt-6 pb-16 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-12px_rgba(0,0,0,0.12)] sm:px-8 sm:pt-8 sm:pb-20 dark:border-stone-700 dark:bg-stone-900 dark:shadow-[0_1px_2px_rgba(0,0,0,0.3),0_12px_32px_-12px_rgba(0,0,0,0.6)]">
                 <button
                     type="button"
