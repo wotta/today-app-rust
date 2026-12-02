@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+
+@source '../js';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
+
+/* Class-based dark mode: `dark:` applies when <html> has the `dark` class. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Source Sans 3', Calibri, system-ui, sans-serif;
+
+    /* Kaartje2go house style: one text colour, one accent, four soft panel tints. */
+    --color-ink: #403c3e;
+    --color-brand: #e11486;
+    --color-blush: #faf1f7;
+    --color-cream: #f9efe3;
+    --color-sky: #e0f5ff;
+    --color-lilac: #f7f0ff;
+    /* The notebook page itself. */
+    --color-paper: #fcfcfb;
+}
+
+/* In dark mode the accent is lifted to a lighter tint of the same pink, so text in it stays
+   readable (≥ 4.5:1) on the dark page; filled accent buttons switch to dark text there. */
+.dark {
+    --color-brand: #f0479f;
+}
+
+html,
+body,
+#app {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    color: #403c3e;
+    /* Calm blush backdrop — present but not distracting. */
+    background: radial-gradient(120% 90% at 50% 0%, #faf1f7 0%, #f7f5f6 55%, #f3f4f6 100%) fixed;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.dark body {
+    color: #e7e5e4;
+    /* Deep, slightly warm dark with a faint brand glow up top. */
+    background: radial-gradient(120% 90% at 50% 0%, #2a1f26 0%, #1c1917 55%, #171413 100%) fixed;
+}
+
+/* Turning to/from a notes page: content slides in like a page flip. */
+@keyframes page-turn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.page-turn {
+    animation: page-turn 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-turn {
+        animation: none;
+    }
+}
+
+/* Let the BlockNote description editor fill its taller box, so the whole area
+   is clickable and typeable like a textarea. */
+.today-rich-description .bn-editor {
+    min-height: 11rem;
+}
+
+/* In read mode there are no drag handles to leave room for, so drop BlockNote's
+   wide editing gutter and align the rendered text with the empty-state placeholder. */
+.today-rich-description .bn-editor[contenteditable='false'] {
+    padding-inline: 0.75rem;
+}
+
+/* Hide number input spinners; keep inputs flush with the paper look. */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
