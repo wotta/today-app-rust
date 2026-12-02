@@ -1,0 +1,24 @@
+# Build output and dependencies are rebuilt inside the image
+/target
+/node_modules
+/public/build
+/public/hot
+/bootstrap/ssr
+
+# Local state and secrets
+.env
+.env.*
+!.env.example
+/storage/app/*
+/storage/logs/*
+/.cargo/config.local.toml
+
+# Not needed to build or run
+/.git
+/.github
+/.agents
+/tests
+/e2e
+/test-results
+/playwright-report
+*.md

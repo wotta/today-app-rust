@@ -70,7 +70,10 @@ async fn get_day(user: &User, args: &Value) -> laravel::Result<Outcome> {
         Err(message) => return Ok(Err(message)),
     };
 
-    let content = actions::days::find(user, &date).await?.map(|day| day.content).unwrap_or_default();
+    let content = actions::days::find(user, &date)
+        .await?
+        .map(|day| day.content)
+        .unwrap_or_default();
 
     Ok(Ok(day_json(&date, &content)))
 }
@@ -104,7 +107,12 @@ async fn add_check_item(user: &User, args: &Value) -> laravel::Result<Outcome> {
     let item_id = id.clone();
 
     let day = actions::days::change(user, &date, move |content| {
-        let order = content.check_items.iter().map(|item| item.order).max().map_or(0, |max| max + 1);
+        let order = content
+            .check_items
+            .iter()
+            .map(|item| item.order)
+            .max()
+            .map_or(0, |max| max + 1);
 
         content.check_items.push(CheckItem {
             id: item_id,
@@ -131,7 +139,11 @@ async fn update_check_item(user: &User, args: &Value) -> laravel::Result<Outcome
         Some(Value::Null) => Some(None),
         Some(value) => match value.as_f64().filter(|slot| is_slot(*slot)) {
             Some(slot) => Some(Some(slot)),
-            None => return Ok(Err("`slot` must be an hour from 6 to 26 in quarter steps, or null.".to_owned())),
+            None => {
+                return Ok(Err(
+                    "`slot` must be an hour from 6 to 26 in quarter steps, or null.".to_owned()
+                ));
+            }
         },
     };
 
@@ -220,7 +232,11 @@ async fn set_note(user: &User, args: &Value) -> laravel::Result<Outcome> {
         None | Some(Value::Null) => None,
         Some(value) => match value.as_u64().filter(|hour| (6..=26).contains(hour)) {
             Some(hour) => Some(hour.to_string()),
-            None => return Ok(Err("`hour` must be a whole hour from 6 to 26, or left out for the day note.".to_owned())),
+            None => {
+                return Ok(Err(
+                    "`hour` must be a whole hour from 6 to 26, or left out for the day note.".to_owned(),
+                ));
+            }
         },
     };
 

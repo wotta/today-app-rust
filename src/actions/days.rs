@@ -25,11 +25,7 @@ pub async fn save(user: &User, date: &str, content: DayContent) -> laravel::Resu
 }
 
 /// Load a day, apply `change` to its content, and save the result.
-pub async fn change(
-    user: &User,
-    date: &str,
-    change: impl FnOnce(&mut DayContent),
-) -> laravel::Result<Option<Day>> {
+pub async fn change(user: &User, date: &str, change: impl FnOnce(&mut DayContent)) -> laravel::Result<Option<Day>> {
     let mut content = find(user, date).await?.map(|day| day.content).unwrap_or_default();
 
     change(&mut content);

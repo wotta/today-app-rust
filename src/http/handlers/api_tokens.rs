@@ -30,10 +30,7 @@ pub async fn store(
     Ok(Redirect::back())
 }
 
-pub async fn destroy(
-    Authenticated(user): Authenticated<User>,
-    api_token: ApiToken,
-) -> laravel::Result<Redirect> {
+pub async fn destroy(Authenticated(user): Authenticated<User>, api_token: ApiToken) -> laravel::Result<Redirect> {
     laravel::abort_unless(user.can(ApiTokenPolicy::delete, &api_token).await?, 404)?;
 
     api_token.delete().await?;

@@ -21,7 +21,11 @@ impl RequestGuard for ApiTokens {
             return Ok(None);
         };
 
-        update!(token { last_used_at: laravel::now() }).quietly().await?;
+        update!(token {
+            last_used_at: laravel::now()
+        })
+        .quietly()
+        .await?;
 
         User::find(token.user_id).await
     }

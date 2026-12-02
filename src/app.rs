@@ -22,6 +22,10 @@ pub fn configure() -> ApplicationBuilder {
                 .health("/up");
         })
         .with_middleware(|middleware, _| {
+            // Behind Coolify's Traefik (or any reverse proxy on a private network), trust its
+            // X-Forwarded-* headers so client IPs and https URLs are right; public hops are never trusted...
+            middleware.trust_proxies(["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]);
+
             // Day payloads carry markdown and agenda text verbatim: trimming or nulling them would corrupt notes...
             middleware.remove::<TrimStrings>();
             middleware.remove::<ConvertEmptyStringsToNull>();

@@ -4,7 +4,12 @@ use laravel::testing::prelude::*;
 
 async fn token_for(user: &User) -> laravel::Result<String> {
     let plain = ApiToken::generate();
-    create!(ApiToken { user, name: "test", token_hash: ApiToken::hash(&plain) }).await?;
+    create!(ApiToken {
+        user,
+        name: "test",
+        token_hash: ApiToken::hash(&plain)
+    })
+    .await?;
 
     Ok(plain)
 }
@@ -69,27 +74,48 @@ async fn tools_edit_the_users_own_days(app: Application) -> laravel::Result<()> 
     let added = app
         .post("/mcp")
         .token(&token)
-        .json(call(1, "add_check_item", json!({ "date": "2026-06-07", "text": "Call the printer" })))
+        .json(call(
+            1,
+            "add_check_item",
+            json!({ "date": "2026-06-07", "text": "Call the printer" }),
+        ))
         .await;
-    added.assert_ok().assert_json_path("result.structuredContent.day.checkItems.0.text", "Call the printer");
-    let id = added.json()["result"]["structuredContent"]["id"].as_str().unwrap().to_owned();
+    added
+        .assert_ok()
+        .assert_json_path("result.structuredContent.day.checkItems.0.text", "Call the printer");
+    let id = added.json()["result"]["structuredContent"]["id"]
+        .as_str()
+        .unwrap()
+        .to_owned();
 
     app.post("/mcp")
         .token(&token)
-        .json(call(2, "update_check_item", json!({ "date": "2026-06-07", "id": id, "done": true, "slot": 14.5 })))
+        .json(call(
+            2,
+            "update_check_item",
+            json!({ "date": "2026-06-07", "id": id, "done": true, "slot": 14.5 }),
+        ))
         .await
         .assert_json_path("result.structuredContent.checkItems.0.done", true)
         .assert_json_path("result.structuredContent.checkItems.0.slot", 14.5);
 
     app.post("/mcp")
         .token(&token)
-        .json(call(3, "set_agenda", json!({ "date": "2026-06-07", "hour": 9, "text": "Standup" })))
+        .json(call(
+            3,
+            "set_agenda",
+            json!({ "date": "2026-06-07", "hour": 9, "text": "Standup" }),
+        ))
         .await
         .assert_json_path("result.structuredContent.agenda.9", "Standup");
 
     app.post("/mcp")
         .token(&token)
-        .json(call(4, "set_note", json!({ "date": "2026-06-07", "hour": 9, "text": "- who\n- what" })))
+        .json(call(
+            4,
+            "set_note",
+            json!({ "date": "2026-06-07", "hour": 9, "text": "- who\n- what" }),
+        ))
         .await
         .assert_json_path("result.structuredContent.slotNotes.9", "- who\n- what");
 
@@ -126,14 +152,22 @@ async fn bad_arguments_come_back_as_tool_errors(app: Application) -> laravel::Re
 
     app.post("/mcp")
         .token(&token)
-        .json(call(1, "set_agenda", json!({ "date": "tomorrow", "hour": 9, "text": "x" })))
+        .json(call(
+            1,
+            "set_agenda",
+            json!({ "date": "tomorrow", "hour": 9, "text": "x" }),
+        ))
         .await
         .assert_ok()
         .assert_json_path("result.isError", true);
 
     app.post("/mcp")
         .token(&token)
-        .json(call(2, "update_check_item", json!({ "date": "2026-06-07", "id": "missing" })))
+        .json(call(
+            2,
+            "update_check_item",
+            json!({ "date": "2026-06-07", "id": "missing" }),
+        ))
         .await
         .assert_json_path("result.isError", true);
 

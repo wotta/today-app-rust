@@ -44,7 +44,10 @@ pub async fn update(
     update!(user { ..input }).await?;
 
     if email_changed {
-        update!(user { email_verified_at: None::<laravel::time::Timestamp> }).await?;
+        update!(user {
+            email_verified_at: None::<laravel::time::Timestamp>
+        })
+        .await?;
         verification.send_link(&user).await?;
     }
 
