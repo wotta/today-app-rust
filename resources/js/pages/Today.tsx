@@ -92,7 +92,7 @@ export default function Today() {
 
     return (
         <div key="planner" className="page-turn flex min-h-full flex-col items-center px-3 pt-6 pb-24 sm:px-4 sm:pt-10">
-            <main className="relative w-full max-w-xl rounded-sm border border-stone-200 bg-paper px-4 pt-6 pb-16 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-12px_rgba(0,0,0,0.12)] sm:px-8 sm:pt-8 sm:pb-20 dark:border-stone-700 dark:bg-stone-900 dark:shadow-[0_1px_2px_rgba(0,0,0,0.3),0_12px_32px_-12px_rgba(0,0,0,0.6)]">
+            <main className="relative w-full max-w-2xl rounded-sm border border-stone-200 bg-paper px-4 pt-6 pb-16 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-12px_rgba(0,0,0,0.12)] sm:px-8 sm:pt-8 sm:pb-20 dark:border-stone-700 dark:bg-stone-900 dark:shadow-[0_1px_2px_rgba(0,0,0,0.3),0_12px_32px_-12px_rgba(0,0,0,0.6)]">
                 <button
                     type="button"
                     aria-label={`Open notes for ${date}`}
